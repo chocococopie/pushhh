@@ -10,19 +10,19 @@ int	main(int argc, char **argv)
 	b = NULL;
 	if (argc < 2)
 		return (0);
-	if (!init_stacks(&a, &b))
-		return (error_return());
-	if (!handle_args(argc, argv, a))
-		return (free_stacks(a, b), error_return());
-	if (is_sorted(a))
-		return (free_stacks(a, b), 0);
-	if (stack_size(a) > 1)
-		sort_stack(&a, &b);
-	free_stacks(a, b);
+	if (!ft_init_stacks(&a, &b))
+		return (ft_error_return());
+	if (!ft_handle_args(argc, argv, a))
+		return (ft_free_stacks(a, b), ft_error_return());
+	if (ft_is_sorted(a))
+		return (ft_free_stacks(a, b), 0);
+	if (ft_stack_size(a) > 1)
+		ft_sort_stack(&a, &b);
+	ft_free_stacks(a, b);
 	return (0);
 }
 
-int	is_sorted(t_stack *a)
+int	ft_is_sorted(t_stack *a)
 {
 	t_node	*cur;
 
@@ -38,7 +38,7 @@ int	is_sorted(t_stack *a)
 	return (1);
 }
 
-int	init_stacks(t_stack **a, t_stack **b)
+int	ft_init_stacks(t_stack **a, t_stack **b)
 {
 	*a = malloc(sizeof(t_stack));
 	if (!*a)
@@ -71,16 +71,16 @@ static int	handle_single_arg(char *arg, t_stack *a)
 		count++;
 	if (count == 0)
 	{
-		free_split(args);
+		ft_free_split(args);
 		return (0);
 	}
-	if (!fill_stack(a, args, count))
-		return (free_split(args), 0);
-	free_split(args);
+	if (!ft_fill_stack(a, args, count))
+		return (ft_free_split(args), 0);
+	ft_free_split(args);
 	return (1);
 }
 
-int	handle_args(int argc, char **argv, t_stack *a)
+int	ft_handle_args(int argc, char **argv, t_stack *a)
 {
 	char	**args;
 	int		count;
@@ -93,7 +93,7 @@ int	handle_args(int argc, char **argv, t_stack *a)
 		return (handle_single_arg(argv[1], a));
 	while (argv[i + 1])
 		i++;
-	if (!fill_stack(a, argv + 1, i))
+	if (!ft_fill_stack(a, argv + 1, i))
 		return (0);
 	return (1);
 }

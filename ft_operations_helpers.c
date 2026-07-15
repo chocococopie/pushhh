@@ -1,7 +1,7 @@
 
 #include "push_swap.h"
 
-void	swap_first_two(t_stack *s)
+void	ft_swap_first_two(t_stack *s)
 {
 	t_node	*first;
 	t_node	*second;
@@ -15,7 +15,7 @@ void	swap_first_two(t_stack *s)
 	s->top = second;
 }
 
-void	push_top(t_stack *src, t_stack *dst)
+void	ft_push_top(t_stack *src, t_stack *dst)
 {
 	t_node	*node;
 
@@ -29,7 +29,7 @@ void	push_top(t_stack *src, t_stack *dst)
 	dst->size++;
 }
 
-void	rotate_up(t_stack *s)
+void	ft_rotate_up(t_stack *s)
 {
 	t_node	*first;
 	t_node	*last;
@@ -45,7 +45,7 @@ void	rotate_up(t_stack *s)
 	last->next = first;
 }
 
-void	rotate_down(t_stack *s)
+void	ft_rotate_down(t_stack *s)
 {
 	t_node	*prev;
 	t_node	*last;

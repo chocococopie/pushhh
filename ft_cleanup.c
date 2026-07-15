@@ -1,13 +1,13 @@
 
 #include "push_swap.h"
 
-int	error_return(void)
+int	ft_error_return(void)
 {
 	write(2, "Error\n", 6);
 	return (1);
 }
 
-void	free_stacks(t_stack *a, t_stack *b)
+void	ft_free_stacks(t_stack *a, t_stack *b)
 {
 	t_node	*tmp;
 
@@ -33,7 +33,7 @@ void	free_stacks(t_stack *a, t_stack *b)
 	}
 }
 
-void	free_split(char **split)
+void	ft_free_split(char **split)
 {
 	int	i;
 

@@ -1,19 +1,19 @@
 
 #include "push_swap.h"
 
-int	stack_size(t_stack *s)
+int	ft_stack_size(t_stack *s)
 {
 	if (!s)
 		return (0);
 	return (s->size);
 }
 
-void	sort_stack(t_stack **a, t_stack **b)
+void	ft_sort_stack(t_stack **a, t_stack **b)
 {
 	int	size;
 
-	size = stack_size(*a);
-	if (is_sorted(*a))
+	size = ft_stack_size(*a);
+	if (ft_is_sorted(*a))
 		return ;
 	if (size == 2)
 	{
@@ -23,18 +23,18 @@ void	sort_stack(t_stack **a, t_stack **b)
 	}
 	if (size == 3)
 	{
-		sorting_3(a);
+		ft_sort_three(a);
 		return ;
 	}
 	if (size == 4 || size == 5)
 	{
-		sorting_45(a, b);
+		ft_sort_small(a, b);
 		return ;
 	}
-	radix_sort(a, b);
+	ft_radix_sort(a, b);
 }
 
-void	sorting_3(t_stack **a)
+void	ft_sort_three(t_stack **a)
 {
 	int	top;
 	int	mid;
@@ -69,7 +69,7 @@ static void	push_min_to_b(t_stack **a, t_stack **b, int min_index)
 
 	cur = (*a)->top;
 	pos = 0;
-	size = stack_size(*a);
+	size = ft_stack_size(*a);
 	while (cur && cur->index != min_index)
 	{
 		cur = cur->next;
@@ -88,18 +88,18 @@ static void	push_min_to_b(t_stack **a, t_stack **b, int min_index)
 	pb(*a, *b);
 }
 
-void	sorting_45(t_stack **a, t_stack **b)
+void	ft_sort_small(t_stack **a, t_stack **b)
 {
 	int	size;
 
-	size = stack_size(*a);
+	size = ft_stack_size(*a);
 	if (size == 5)
 		push_min_to_b(a, b, 0);
 	if (size == 5)
 		push_min_to_b(a, b, 1);
 	else
 		push_min_to_b(a, b, 0);
-	sorting_3(a);
-	while (stack_size(*b) > 0)
+	ft_sort_three(a);
+	while (ft_stack_size(*b) > 0)
 		pa(*a, *b);
 }

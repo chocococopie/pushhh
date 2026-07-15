@@ -3,31 +3,31 @@
 
 void	pb(t_stack *a, t_stack *b)
 {
-	push_top(a, b);
-	put_op("pb");
+	ft_push_top(a, b);
+	ft_put_op("pb");
 }
 
 void	ra(t_stack *a)
 {
-	rotate_up(a);
-	put_op("ra");
+	ft_rotate_up(a);
+	ft_put_op("ra");
 }
 
 void	rb(t_stack *b)
 {
-	rotate_up(b);
-	put_op("rb");
+	ft_rotate_up(b);
+	ft_put_op("rb");
 }
 
 void	rr(t_stack *a, t_stack *b)
 {
-	rotate_up(a);
-	rotate_up(b);
-	put_op("rr");
+	ft_rotate_up(a);
+	ft_rotate_up(b);
+	ft_put_op("rr");
 }
 
 void	rra(t_stack *a)
 {
-	rotate_down(a);
-	put_op("rra");
+	ft_rotate_down(a);
+	ft_put_op("rra");
 }

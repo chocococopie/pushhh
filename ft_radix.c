@@ -24,19 +24,19 @@ static void	process_bit_pass(t_stack **a, t_stack **b, int bit, int size)
 			ra(*a);
 		i++;
 	}
-	while (stack_size(*b) > 0)
+	while (ft_stack_size(*b) > 0)
 		pa(*a, *b);
 }
 
-void	radix_sort(t_stack **a, t_stack **b)
+void	ft_radix_sort(t_stack **a, t_stack **b)
 {
 	int	size;
 	int	max_bits;
 	int	bit;
 
-	if (!a || !*a || !(*a)->top || is_sorted(*a))
+	if (!a || !*a || !(*a)->top || ft_is_sorted(*a))
 		return ;
-	size = stack_size(*a);
+	size = ft_stack_size(*a);
 	max_bits = get_max_bits(size);
 	bit = 0;
 	while (bit < max_bits)

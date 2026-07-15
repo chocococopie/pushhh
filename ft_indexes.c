@@ -73,7 +73,7 @@ static void	assign_index_to_nodes(t_stack *s, int *sorted_arr)
 	}
 }
 
-int	assign_indexes(t_stack *s)
+int	ft_assign_indexes(t_stack *s)
 {
 	int	*values;
 

@@ -6,7 +6,7 @@ static int	ft_isdigit(int c)
 	return ((c >= '0' && c <= '9'));
 }
 
-int	is_numeric(char *str)
+int	ft_is_numeric(char *str)
 {
 	int	i;
 
@@ -26,7 +26,7 @@ int	is_numeric(char *str)
 	return (1);
 }
 
-char	*ft__strncpy(char *dest, const char *src, unsigned int n)
+char	*ft_strncpy(char *dest, const char *src, unsigned int n)
 {
 	unsigned int	i;
 

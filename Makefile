@@ -1,7 +1,7 @@
 
 NAME = push_swap
 
-SRC = main.c indexes.c operations_helpers.c op1.c op2.c op3.c parser.c radix.c sorting.c split.c error_and_free.c utils.c
+SRC = main.c ft_cleanup.c ft_helpers.c ft_indexes.c ft_operations_1.c ft_operations_2.c ft_operations_3.c ft_operations_helpers.c ft_parser.c ft_radix.c ft_sort.c ft_split.c
 
 OBJS = $(SRC:.c=.o)
 
