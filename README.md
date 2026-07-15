@@ -1,4 +1,4 @@
-_*This project has been created as part of the 42 curriculum by dishagia.*_
+_*This project has been created as part of the 42 curriculum by mbabu.*_
 
 ## Description
 
